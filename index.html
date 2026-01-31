@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Rekam Medis Elektronik - RS Islam Jakarta Sukapura</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="hospital-logo">
+                    <svg width="60" height="60" viewBox="0 0 60 60">
+                        <circle cx="30" cy="30" r="28" fill="#00A86B" stroke="#fff" stroke-width="2"/>
+                        <rect x="26" y="15" width="8" height="30" fill="#fff"/>
+                        <rect x="15" y="26" width="30" height="8" fill="#fff"/>
+                    </svg>
+                </div>
+                <h1>Sistem Rekam Medis Elektronik</h1>
+                <p class="subtitle">RS Islam Jakarta Sukapura</p>
+            </div>
+
+            <div class="security-badge">
+                <span class="badge-icon">🔒</span>
+                <span>Sistem Keamanan Berlapis</span>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="username" name="username" required 
+                               placeholder="Masukkan username Anda">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔑</span>
+                        <input type="password" id="password" name="password" required 
+                               placeholder="Masukkan password Anda">
+                        <span class="toggle-password" onclick="togglePassword()">👁️</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Pilih Role</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🏥</span>
+                        <select id="role" name="role" required>
+                            <option value="">-- Pilih Role --</option>
+                            <option value="admin">Administrator</option>
+                            <option value="dokter">Dokter</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <span>Login Sekarang</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+
+                <div class="login-info">
+                    <p><strong>Demo Login:</strong></p>
+                    <p>👨‍⚕️ Dokter: dokter / dokter123</p>
+                    <p>👨‍💼 Admin: admin / admin123</p>
+                </div>
+            </form>
+
+            <div class="security-features">
+                <h3>Fitur Keamanan Sistem:</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">🔐</span>
+                        <span>Enkripsi Data</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📝</span>
+                        <span>Audit Trail</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">👥</span>
+                        <span>Role-Based Access</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">⏰</span>
+                        <span>Session Timeout</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <svg width="40" height="40" viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="28" fill="#00A86B" stroke="#fff" stroke-width="2"/>
+                    <rect x="26" y="15" width="8" height="30" fill="#fff"/>
+                    <rect x="15" y="26" width="30" height="8" fill="#fff"/>
+                </svg>
+                <span>Rekam Medis Elektronik</span>
+            </div>
+            <div class="nav-user">
+                <span id="currentUser">👤 User</span>
+                <span id="currentRole" class="role-badge">Role</span>
+                <button onclick="logout()" class="btn-logout">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <div class="menu-section">
+                    <h3>Menu Utama</h3>
+                    <button class="menu-item active" onclick="showSection('overview')">
+                        <span class="menu-icon">📊</span>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="menu-item" onclick="showSection('patients')">
+                        <span class="menu-icon">👥</span>
+                        <span>Data Pasien</span>
+                    </button>
+                    <button class="menu-item" onclick="showSection('medical-records')">
+                        <span class="menu-icon">📋</span>
+                        <span>Rekam Medis</span>
+                    </button>
+                    <button class="menu-item" onclick="showSection('security')">
+                        <span class="menu-icon">🔒</span>
+                        <span>Keamanan</span>
+                    </button>
+                    <button class="menu-item" onclick="showSection('audit')">
+                        <span class="menu-icon">📝</span>
+                        <span>Log Aktivitas</span>
+                    </button>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <!-- Overview Section -->
+                <section id="overview" class="content-section active">
+                    <div class="section-header">
+                        <h2>Dashboard Overview</h2>
+                        <p>Selamat datang di Sistem Rekam Medis Elektronik</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card blue" onclick="showSection('patients')" style="cursor: pointer;">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3>Total Pasien</h3>
+                                <p class="stat-number">1,234</p>
+                            </div>
+                        </div>
+                        <div class="stat-card green" onclick="showSection('medical-records')" style="cursor: pointer;">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-info">
+                                <h3>Rekam Medis</h3>
+                                <p class="stat-number">5,678</p>
+                            </div>
+                        </div>
+                        <div class="stat-card orange" onclick="showSection('security')" style="cursor: pointer;">
+                            <div class="stat-icon">🔒</div>
+                            <div class="stat-info">
+                                <h3>Akses Aman</h3>
+                                <p class="stat-number">100%</p>
+                            </div>
+                        </div>
+                        <div class="stat-card purple" onclick="showSection('patients')" style="cursor: pointer;">
+                            <div class="stat-icon">⏰</div>
+                            <div class="stat-info">
+                                <h3>Aktif Hari Ini</h3>
+                                <p class="stat-number">45</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="security-status">
+                        <h3>Status Keamanan Sistem</h3>
+                        <div class="security-indicators">
+                            <div class="indicator active">
+                                <span class="indicator-dot"></span>
+                                <span>Enkripsi Aktif</span>
+                            </div>
+                            <div class="indicator active">
+                                <span class="indicator-dot"></span>
+                                <span>Firewall Aktif</span>
+                            </div>
+                            <div class="indicator active">
+                                <span class="indicator-dot"></span>
+                                <span>Backup Otomatis</span>
+                            </div>
+                            <div class="indicator active">
+                                <span class="indicator-dot"></span>
+                                <span>Monitoring 24/7</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Patients Section -->
+                <section id="patients" class="content-section">
+                    <div class="section-header">
+                        <h2>Data Pasien</h2>
+                        <button class="btn-primary" onclick="showAddPatientForm()">
+                            + Tambah Pasien Baru
+                        </button>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" placeholder="🔍 Cari pasien berdasarkan nama, ID, atau nomor telepon...">
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Pasien</th>
+                                    <th>Nama Lengkap</th>
+                                    <th>Tanggal Lahir</th>
+                                    <th>Jenis Kelamin</th>
+                                    <th>Alamat</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientTableBody">
+                                <tr>
+                                    <td>P001</td>
+                                    <td>Ahmad Rizki</td>
+                                    <td>15/03/1985</td>
+                                    <td>Laki-laki</td>
+                                    <td>Jakarta Utara</td>
+                                    <td>
+                                        <button class="btn-action view" onclick="viewPatientDetail('P001', 'Ahmad Rizki')">👁️ Lihat</button>
+                                        <button class="btn-action edit" onclick="editPatient('P001', 'Ahmad Rizki')">✏️ Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>P002</td>
+                                    <td>Siti Fatimah</td>
+                                    <td>22/07/1990</td>
+                                    <td>Perempuan</td>
+                                    <td>Jakarta Timur</td>
+                                    <td>
+                                        <button class="btn-action view" onclick="viewPatientDetail('P002', 'Siti Fatimah')">👁️ Lihat</button>
+                                        <button class="btn-action edit" onclick="editPatient('P002', 'Siti Fatimah')">✏️ Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>P003</td>
+                                    <td>Budi Santoso</td>
+                                    <td>10/12/1978</td>
+                                    <td>Laki-laki</td>
+                                    <td>Jakarta Selatan</td>
+                                    <td>
+                                        <button class="btn-action view" onclick="viewPatientDetail('P003', 'Budi Santoso')">👁️ Lihat</button>
+                                        <button class="btn-action edit" onclick="editPatient('P003', 'Budi Santoso')">✏️ Edit</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Medical Records Section -->
+                <section id="medical-records" class="content-section">
+                    <div class="section-header">
+                        <h2>Rekam Medis Pasien</h2>
+                        <button class="btn-primary" onclick="showAddRecordForm()">
+                            + Tambah Rekam Medis
+                        </button>
+                    </div>
+
+                    <div class="records-grid">
+                        <div class="record-card">
+                            <div class="record-header">
+                                <h3>Ahmad Rizki (P001)</h3>
+                                <span class="record-date">20 Jan 2025</span>
+                            </div>
+                            <div class="record-body">
+                                <p><strong>Keluhan:</strong> Demam dan batuk</p>
+                                <p><strong>Diagnosis:</strong> ISPA</p>
+                                <p><strong>Dokter:</strong> Dr. Hasan Wijaya</p>
+                                <div class="security-tag">
+                                    🔒 Data terenkripsi & aman
+                                </div>
+                            </div>
+                            <div class="record-footer">
+                                <button class="btn-action view" onclick="viewMedicalRecordDetail('RM001', 'Ahmad Rizki', 'P001')">Lihat Detail</button>
+                            </div>
+                        </div>
+
+                        <div class="record-card">
+                            <div class="record-header">
+                                <h3>Siti Fatimah (P002)</h3>
+                                <span class="record-date">19 Jan 2025</span>
+                            </div>
+                            <div class="record-body">
+                                <p><strong>Keluhan:</strong> Sakit kepala</p>
+                                <p><strong>Diagnosis:</strong> Migrain</p>
+                                <p><strong>Dokter:</strong> Dr. Sarah Amalia</p>
+                                <div class="security-tag">
+                                    🔒 Data terenkripsi & aman
+                                </div>
+                            </div>
+                            <div class="record-footer">
+                                <button class="btn-action view" onclick="viewMedicalRecordDetail('RM002', 'Siti Fatimah', 'P002')">Lihat Detail</button>
+                            </div>
+                        </div>
+
+                        <div class="record-card">
+                            <div class="record-header">
+                                <h3>Budi Santoso (P003)</h3>
+                                <span class="record-date">18 Jan 2025</span>
+                            </div>
+                            <div class="record-body">
+                                <p><strong>Keluhan:</strong> Nyeri perut</p>
+                                <p><strong>Diagnosis:</strong> Gastritis</p>
+                                <p><strong>Dokter:</strong> Dr. Ahmad Fauzi</p>
+                                <div class="security-tag">
+                                    🔒 Data terenkripsi & aman
+                                </div>
+                            </div>
+                            <div class="record-footer">
+                                <button class="btn-action view" onclick="viewMedicalRecordDetail('RM003', 'Budi Santoso', 'P003')">Lihat Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Security Section -->
+                <section id="security" class="content-section">
+                    <div class="section-header">
+                        <h2>Keamanan Sistem</h2>
+                        <p>Manajemen keamanan dan privasi data pasien</p>
+                    </div>
+
+                    <div class="security-cards">
+                        <div class="security-card">
+                            <h3>🔐 Enkripsi Data</h3>
+                            <p>Semua data pasien dienkripsi menggunakan AES-256</p>
+                            <div class="status-active">Status: Aktif</div>
+                        </div>
+
+                        <div class="security-card">
+                            <h3>🔑 Autentikasi Multi-Faktor</h3>
+                            <p>Verifikasi berlapis untuk akses sistem</p>
+                            <div class="status-active">Status: Aktif</div>
+                        </div>
+
+                        <div class="security-card">
+                            <h3>👥 Role-Based Access Control</h3>
+                            <p>Pembatasan akses berdasarkan role pengguna</p>
+                            <div class="status-active">Status: Aktif</div>
+                        </div>
+
+                        <div class="security-card">
+                            <h3>📝 Audit Trail</h3>
+                            <p>Pencatatan semua aktivitas sistem secara otomatis</p>
+                            <div class="status-active">Status: Aktif</div>
+                        </div>
+
+                        <div class="security-card">
+                            <h3>💾 Backup Otomatis</h3>
+                            <p>Backup data setiap 6 jam sekali</p>
+                            <div class="status-active">Status: Aktif</div>
+                        </div>
+
+                        <div class="security-card">
+                            <h3>🛡️ Firewall & Monitoring</h3>
+                            <p>Proteksi 24/7 dari ancaman siber</p>
+                            <div class="status-active">Status: Aktif</div>
+                        </div>
+                    </div>
+
+                    <div class="access-control">
+                        <h3>Hak Akses Berdasarkan Role</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Role</th>
+                                    <th>Data Pasien</th>
+                                    <th>Rekam Medis</th>
+                                    <th>Edit Data</th>
+                                    <th>Hapus Data</th>
+                                    <th>Laporan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Administrator</strong></td>
+                                    <td>✅ Full</td>
+                                    <td>✅ Full</td>
+                                    <td>✅ Ya</td>
+                                    <td>✅ Ya</td>
+                                    <td>✅ Ya</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dokter</strong></td>
+                                    <td>✅ Baca</td>
+                                    <td>✅ Full</td>
+                                    <td>✅ Ya</td>
+                                    <td>❌ Tidak</td>
+                                    <td>✅ Ya</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Audit Trail Section -->
+                <section id="audit" class="content-section">
+                    <div class="section-header">
+                        <h2>Log Aktivitas (Audit Trail)</h2>
+                        <p>Pencatatan semua aktivitas pengguna dalam sistem</p>
+                    </div>
+
+                    <div class="filter-bar">
+                        <select id="activityFilter" onchange="filterAuditLogs()">
+                            <option value="all">Semua Aktivitas</option>
+                            <option value="login">Login/Logout</option>
+                            <option value="access">Akses Data</option>
+                            <option value="edit">Edit Data</option>
+                            <option value="delete">Hapus Data</option>
+                        </select>
+                        <input type="date" id="dateFilter" onchange="filterAuditLogs()">
+                    </div>
+
+                    <div class="audit-logs">
+                        <div class="log-entry">
+                            <div class="log-time">20 Jan 2025, 14:30</div>
+                            <div class="log-user">👨‍⚕️ Dr. Hasan Wijaya (Dokter)</div>
+                            <div class="log-action">Mengakses rekam medis pasien P001</div>
+                            <div class="log-status success">✅ Berhasil</div>
+                        </div>
+
+                        <div class="log-entry">
+                            <div class="log-time">20 Jan 2025, 14:15</div>
+                            <div class="log-user">👨‍💼 Admin Sistem (Administrator)</div>
+                            <div class="log-action">Menambah data pasien baru P004</div>
+                            <div class="log-status success">✅ Berhasil</div>
+                        </div>
+
+                        <div class="log-entry">
+                            <div class="log-time">20 Jan 2025, 13:45</div>
+                            <div class="log-user">👩‍⚕️ Ns. Dewi (Perawat)</div>
+                            <div class="log-action">Mencoba akses data yang tidak diizinkan</div>
+                            <div class="log-status failed">❌ Ditolak</div>
+                        </div>
+
+                        <div class="log-entry">
+                            <div class="log-time">20 Jan 2025, 13:30</div>
+                            <div class="log-user">👨‍⚕️ Dr. Sarah Amalia (Dokter)</div>
+                            <div class="log-action">Mengupdate rekam medis pasien P002</div>
+                            <div class="log-status success">✅ Berhasil</div>
+                        </div>
+
+                        <div class="log-entry">
+                            <div class="log-time">20 Jan 2025, 12:00</div>
+                            <div class="log-user">🖥️ Sistem</div>
+                            <div class="log-action">Backup otomatis database berhasil</div>
+                            <div class="log-status success">✅ Berhasil</div>
+                        </div>
+
+                        <div class="log-entry">
+                            <div class="log-time">20 Jan 2025, 11:30</div>
+                            <div class="log-user">👤 Unknown User</div>
+                            <div class="log-action">Percobaan login dengan kredensial salah</div>
+                            <div class="log-status failed">❌ Gagal</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
